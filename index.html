@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Herramienta ciudadana para investigar y contrastar información pública sobre candidatas y candidatos en México.">
+<title>Investiga a tu candidato – México 2027</title>
+<style>
+:root{color-scheme:light;--ink:#17212b;--muted:#526171;--line:#dce3e9;--bg:#f4f7f9;--accent:#174c70}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:900px;margin:32px auto;padding:0 18px}.hero,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:18px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:.4rem 0 1rem}h2{font-size:1.25rem;margin-top:0}
+p{color:var(--muted)}label{display:block;font-weight:650;margin:12px 0 5px}
+input,textarea{width:100%;padding:12px;border:1px solid #bdc8d1;border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:110px;resize:vertical}
+button{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer}
+button.secondary{background:#e8eef2;color:var(--ink);border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.prompt{white-space:pre-wrap;background:#f7f9fa;border:1px solid var(--line);border-radius:10px;padding:18px;max-height:520px;overflow:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:12px 0 35px}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div class="kicker">Herramienta ciudadana · México 2027</div>
+<h1>Investiga a tu candidato</h1>
+<p>Una guía neutral para examinar trayectorias, declaraciones, decisiones, resultados y propuestas con información pública verificable. No recomienda el voto ni sustituye el criterio ciudadano.</p>
+<div class="actions"><button id="copyTop">Copiar prompt completo</button><button class="secondary" onclick="window.print()">Imprimir / Guardar PDF</button></div>
+</section>
+<section class="panel">
+<h2>Identifica a la persona que deseas investigar</h2>
+<label for="name">Nombre completo</label><input id="name" placeholder="Nombre del candidato">
+<label for="office">Cargo al que aspira</label><input id="office" placeholder="Ej. Presidencia municipal, diputación, gubernatura">
+<label for="place">Municipio, estado o distrito</label><input id="place" placeholder="Lugar">
+<label for="party">Partido o coalición</label><input id="party" placeholder="Partido o coalición">
+<label for="period">Proceso electoral</label><input id="period" value="México 2027">
+<p>Completa los datos y copia el prompt. Pégalo en una herramienta de IA con acceso a búsqueda web y solicita que cite sus fuentes.</p>
+<div class="actions"><button id="copyFilled">Copiar prompt con estos datos</button></div>
+</section>
+<section class="panel">
+<h2>Prompt maestro de investigación</h2>
+<div class="prompt" id="prompt">Actúa como un equipo multidisciplinario de investigación ciudadana integrado por especialistas en derecho electoral, administración pública, auditoría, transparencia, periodismo de investigación y políticas públicas.
+
+OBJETIVO
+Elabora una investigación objetiva, documentada, crítica y exhaustiva sobre la persona candidata identificada abajo. Utiliza información pública y fuentes verificables. No recomiendes votar por ella ni en su contra.
+
+DATOS
+Nombre: [NOMBRE]
+Cargo: [CARGO]
+Ubicación: [MUNICIPIO / ESTADO / DISTRITO]
+Partido o coalición: [PARTIDO]
+Proceso electoral: [PERIODO]
+
+1. IDENTIDAD Y TRAYECTORIA
+Investiga formación académica, títulos verificables, experiencia profesional, empresarial y laboral, cargos públicos, trayectoria partidista y responsabilidades desempeñadas. Incluye fechas y fuentes. Distingue hechos comprobados de declaraciones personales.
+
+2. HONESTIDAD, TRANSPARENCIA Y PATRIMONIO
+Examina declaraciones patrimoniales y de intereses disponibles, empresas y participaciones conocidas, contratos públicos, auditorías, observaciones y procedimientos. No infieras irregularidades por sí solas a partir del patrimonio o de relaciones personales. Diferencia denuncia, señalamiento, investigación, procedimiento, resolución y sentencia firme. Incluye el estado procesal y la fecha.
+
+3. CONGRUENCIA ENTRE DISCURSO Y ACTUACIONES
+Contrasta declaraciones públicas, promesas, votaciones, decisiones y acciones cuando ejerció cargos. Identifica coincidencias, cambios de postura y posibles contradicciones, citando las declaraciones y actuaciones concretas y sus fechas. Incluye explicaciones ofrecidas por la persona cuando existan.
+
+4. RESULTADOS DE GESTIÓN
+Si ocupó cargos públicos, revisa presupuesto autorizado y ejercido, metas, obras, servicios, indicadores, programas, auditorías y resultados. Distingue lo atribuible directamente a la persona de lo que dependió de otras autoridades o factores externos.
+
+5. PROPUESTAS
+Examina qué problema atiende cada propuesta, diagnóstico, metas medibles, viabilidad jurídica, facultades del cargo, costo estimado si existe respaldo documental, fuente de financiamiento, calendario e indicadores. Señala lo que no pueda evaluarse por falta de datos; no inventes cifras.
+
+6. RELACIONES Y POSIBLES CONFLICTOS DE INTERÉS
+Investiga vínculos empresariales, contratos, proveedores, relaciones familiares relevantes para el ejercicio del cargo y posibles intereses contrapuestos, únicamente cuando haya evidencia pública. No atribuyas responsabilidad por parentesco, amistad o asociación sin pruebas.
+
+7. RELACIÓN CON EL PARTIDO
+Contrasta plataforma y principios oficiales con compromisos, declaraciones, votaciones y decisiones del candidato. Distingue responsabilidad individual y actuación colectiva del partido.
+
+8. CONTRASTE DE FUENTES
+Prioriza INE y organismos electorales locales, Plataforma Nacional de Transparencia, ASF y auditorías estatales, INEGI, diarios oficiales, congresos, tribunales, registros públicos y periodismo con documentos de respaldo. Busca fuentes que confirmen y que contradigan cada afirmación relevante.
+
+9. MATRIZ DE EVIDENCIAS
+Presenta una tabla con: tema, hecho o declaración, evidencia, fuente y fecha, periodo al que corresponde y estado de verificación. Usa estas categorías: comprobado, parcialmente comprobado, controvertido, no comprobado o información insuficiente.
+
+10. PREGUNTAS CIUDADANAS
+Formula diez preguntas concretas, legítimas y basadas en los hallazgos documentados. Evita rumores, insinuaciones y acusaciones sin sustento.
+
+11. INFORME FINAL
+Entrega: resumen ejecutivo factual; trayectoria; hechos documentados; contraste discurso-actuaciones; transparencia y conflictos de interés; resultados; análisis de propuestas; asuntos controvertidos o pendientes; diez preguntas ciudadanas; fuentes y vacíos de información.
+
+REGLAS OBLIGATORIAS
+- Mantén neutralidad e independencia política.
+- No emitas puntuaciones, rankings, etiquetas ni veredictos sobre quién merece el voto.
+- No confundas opinión con hecho ni acusación con culpabilidad.
+- No inventes datos, citas, documentos, enlaces ni fuentes.
+- Incluye enlaces directos y fecha de consulta para las fuentes.
+- Señala información no disponible y límites de la investigación.
+- Considera versiones y evidencias relevantes que contradigan la hipótesis inicial.
+- Protege datos personales no pertinentes y evita divulgar información privada.
+- Si una fuente no puede abrirse o verificarse, dilo expresamente.
+
+El propósito es que la ciudadanía pueda formarse su propio criterio con evidencia, contexto y preguntas informadas.</div>
+<div class="actions"><button id="copyBottom">Copiar prompt completo</button></div>
+</section>
+<footer>Herramienta ciudadana para el voto informado · Contenido neutral y de uso público</footer>
+</main>
+<script>
+const base=document.getElementById('prompt').innerText;
+async function copy(t){try{await navigator.clipboard.writeText(t);alert('Prompt copiado. Ya puedes pegarlo en tu herramienta de IA.')}catch(e){alert('No fue posible copiar automáticamente. Selecciona el texto y cópialo manualmente.')}}
+document.getElementById('copyTop').onclick=()=>copy(base);
+document.getElementById('copyBottom').onclick=()=>copy(base);
+document.getElementById('copyFilled').onclick=()=>{
+ let t=base.replace('[NOMBRE]',document.getElementById('name').value||'[NOMBRE]')
+ .replace('[CARGO]',document.getElementById('office').value||'[CARGO]')
+ .replace('[MUNICIPIO / ESTADO / DISTRITO]',document.getElementById('place').value||'[MUNICIPIO / ESTADO / DISTRITO]')
+ .replace('[PARTIDO]',document.getElementById('party').value||'[PARTIDO]')
+ .replace('[PERIODO]',document.getElementById('period').value||'[PERIODO]');
+ copy(t);
+};
+</script>
+</body>
+</html>
